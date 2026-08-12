@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phoenix Life</title>
+    <style>
+        /* Reset and Theme Core Definitions */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #CE1126; /* Vibrant red base background */
+            color: #FFFFFF;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* PAGE 1: GATEWAY LOGIN PORTAL SCREEN */
+        .gateway-page {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #CE1126 0%, #8B0000 100%);
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .gateway-page.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.98);
+        }
+        .login-card {
+            background: rgba(0, 0, 0, 0.9);
+            border: 3px solid #D4AF37; /* Minimalist Gold Frame */
+            border-radius: 16px;
+            padding: 50px 40px;
+            width: 90%;
+            max-width: 440px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+            text-align: center;
+        }
+        .phoenix-emblem-vector {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #D4AF37;
+            display: inline-block;
+        }
+        .login-card h1 {
+            color: #D4AF37;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        .login-subtitle {
+            font-size: 0.9rem;
+            color: #FFFFFF;
+            margin-bottom: 35px;
+            opacity: 0.7;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #D4AF37;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(212, 175, 55, 0.4);
+            border-radius: 8px;
+            color: #FFF;
+            font-size: 1rem;
+            outline: none;
+        }
+        .form-group input:focus {
+            border-color: #D4AF37;
+            background: rgba(255, 255, 255, 0.15);
+        }
+        .error-message {
+            color: #FF4D4D;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            display: none;
+            font-weight: bold;
+            background: rgba(255, 77, 77, 0.1);
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #FF4D4D;
+        }
+
+        /* PAGE 2: SECURED MAIN OPERATIONS WEB PAGE LAYOUT */
+        .dashboard-page {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease;
+        }
+        .dashboard-page.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* App Bar Header Elements */
+        header {
+            width: 100%;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #D4AF37;
+            background: #B00F1E;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .brand-layout {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .app-title-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #D4AF37;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        .operator-badge-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid #D4AF37;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #F4E1A3;
+            font-weight: bold;
+        }
+
+        /* Workdesk Grid Framework Control Matrix Panels */
+        .workspace-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr 0.9fr; 
+            gap: 20px;
+            padding: 20px;
+            background: #CE1126; /* Seamless uniform red base landscape structure */
+            overflow: hidden;
+        }
+        .workspace-panel {
+            background: rgba(0, 0, 0, 0.9); /* Pure deep black panels for striking contrast */
+            border: 2px solid #D4AF37;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .panel-caption-bar {
+            background: rgba(212, 175, 55, 0.12);
+            border-bottom: 2px solid #D4AF37;
+            padding: 14px 18px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #D4AF37;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Pane Elements Applications Frames Layout Controls */
+        .frame-body {
+            flex: 1;
+            background: #000000;
+        }
+        .frame-body iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Central Scheduling Engine Table Modules Config */
+        .chart-container-scroll {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .matrix-table th, .matrix-table td {
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 12px;
+            text-align: left;
+        }
+        .matrix-table th {
+            background: rgba(212, 175, 55, 0.08);
+            color: #D4AF37;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .matrix-table input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #FFF;
+            font-size: 0.95rem;
+            outline: none;
+        }
+        .matrix-table input:focus {
+            background: rgba(212, 175, 55, 0.15);
+            border-bottom: 1.5px solid #D4AF37;
+        }
+        .action-triggers-shelf {
+            display: flex;
+            gap: 12px;
+        }
+        .btn-core {
+            flex: 1;
+            padding: 14px;
+            background: #D4AF37; 
+            color: #CE1126; 
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-core:hover {
+            background: #FFFFFF;
+            color: #000000;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #D4AF37;
+            color: #D4AF37;
+        }
+        .btn-outline:hover {
+            background: rgba(212, 175, 55, 0.15);
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STAGE 1: WEB GATEWAY AUTHENTICATION PAGE LAYOUT (LOADS FIRST) -->
+    <div class="gateway-page" id="authPortalScreen">
+        <div class="login-card">
+            <div class="phoenix-emblem-vector">🔥</div>
+            <h1>Phoenix Life</h1>
+            <div class="login-subtitle">Secured Entry Console</div>
+            
+            <div class="error-message" id="accessDenialAlert">System Alert: Terminal Passcode Rejected</div>
+            
+            <form onsubmit="executePortalVerification(event)">
+                <div class="form-group">
+                    <label for="usernameField">Operator Username</label>
+                    <input type="text" id="usernameField" required autocomplete="off" placeholder="Enter registration identifier...">
+                </div>
+                <div class="form-group">
+                    <label for="passcodeField">System Passcode</label>
+                    <input type="password" id="passcodeField" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-core" style="width: 100%; margin-top: 10px;">Verify Identity</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- STAGE 2: ACTUAL WEB WORKSPACE DASHBOARD AFTER LOG IN -->
+    <div class="dashboard-page" id="securedWorkspaceHub">
+        <header>
+            <div class="brand-layout">
+                <div class="app-title-text">Phoenix Life</div>
+                <div class="operator-badge-box" id="activeOperatorBadge">Operator: External</div>
+            </div>
+        </header>
+
+        <div class="workspace-grid">
+            
+            <!-- Left Side Pane: Video Conferencing Grid -->
+            <div class="workspace-panel">
+                <div class="panel-caption-bar">
+                    <span>📹 Secure Communication Channel</span>
+Use code with caution.
