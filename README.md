@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -34,15 +33,15 @@
             justify-content: center;
             align-items: center;
             z-index: 9999;
-            transition: opacity 0.5s ease, transform 0.5s ease;
+            transition: opacity 0.4s ease, transform 0.4s ease;
         }
         .gateway-overlay.unlocked {
             opacity: 0;
             pointer-events: none;
-            transform: scale(1.05);
+            transform: scale(1.02);
         }
         .login-card {
-            background: rgba(0, 0, 0, 0.85); /* Dark card body for high contrast */
+            background: rgba(0, 0, 0, 0.9); /* Dark card body for high contrast */
             border: 3px solid #D4AF37; /* Thick minimalist gold line */
             border-radius: 12px;
             padding: 40px;
@@ -86,7 +85,6 @@
             color: #FFF;
             font-size: 1rem;
             outline: none;
-            transition: border-color 0.3s;
         }
         .form-group input:focus {
             border-color: #FFFFFF;
@@ -136,23 +134,19 @@
             letter-spacing: 2px;
         }
 
-        /* Red Styled Anthem Media Container */
+        /* Pure Red Anthem Container Box */
         .anthem-container-box {
-            width: 200px;
-            height: 40px;
-            background-color: #CE1126; /* Force solid red behind player */
-            border: 1px solid #D4AF37; /* Minimalist gold frame lines */
+            width: 220px;
+            height: 45px;
+            background: #CE1126; /* Color lock background spot to match theme */
+            border: 2px solid #D4AF37; 
             border-radius: 6px;
             overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
         .anthem-container-box iframe {
             width: 100%;
             height: 100%;
             border: none;
-            background-color: #CE1126;
         }
 
         /* Main Workspace Grid Split */
@@ -190,18 +184,18 @@
             align-items: center;
         }
 
-        /* Left Side: Video Conferencing Room */
-        .video-wrapper {
+        /* App Frames Layouts */
+        .wrapper-frame {
             flex: 1;
             background: #000000;
         }
-        .video-wrapper iframe {
+        .wrapper-frame iframe {
             width: 100%;
             height: 100%;
             border: none;
         }
 
-        /* Middle Column: Event Chart Editor */
+        /* Event Chart Editor Styles */
         .chart-wrapper {
             flex: 1;
             padding: 15px;
@@ -268,17 +262,6 @@
             background: rgba(212, 175, 55, 0.2);
             color: #FFFFFF;
         }
-
-        /* Right Side: Group Chat Application Window */
-        .chat-wrapper {
-            flex: 1;
-            background: #111111;
-        }
-        .chat-wrapper iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
     </style>
 </head>
 <body>
@@ -311,9 +294,9 @@
             <div class="mini-logo-box">PHX</div>
             <div class="brand-name">Phoenix Life</div>
         </div>
-        <!-- Safe color-locked anthem frame wrapper -->
+        <!-- Safe static theme-locked audio frame wrapper -->
         <div class="anthem-container-box">
-            <iframe id="sunoPlayer" src="https://suno.com" allow="encrypted-media; autoplay"></iframe>
+            <iframe src="https://suno.com" allow="encrypted-media"></iframe>
         </div>
     </header>
 
@@ -325,4 +308,16 @@
                 <span>📹 Video Conference</span>
                 <span style="font-size: 0.75rem; color: #D4AF37;">Live Room</span>
             </div>
-            <div class="video-wrapper">
+            <div class="wrapper-frame">
+                <iframe src="https://jit.si" allow="camera; microphone; fullscreen; display-capture; autoplay"></iframe>
+            </div>
+        </div>
+
+        <!-- Center Pane: Schedule Matrix Manager -->
+        <div class="panel">
+            <div class="panel-header">
+                <span>📅 Dynamic Event Chart</span>
+                <span style="font-size: 0.75rem; color: #FFFFFF; cursor:pointer;" onclick="saveEvents()">💾 Auto-Saves</span>
+            </div>
+            <div class="chart-wrapper">
+                <table class="event-table" id="eventTable">
