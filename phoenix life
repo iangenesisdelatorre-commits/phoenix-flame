@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phoenix Headquarters Hub</title>
+    <title>Phoenix Life</title>
     <style>
         /* Reset and Theme Customization */
         * {
@@ -308,7 +308,7 @@
     <header>
         <div class="brand-area">
             <div class="mini-logo-box">PHX</div>
-            <div class="brand-name">Phoenix Operations Hub</div>
+            <div class="brand-name">Phoenix Life</div>
         </div>
         <!-- Safe color-locked anthem frame wrapper -->
         <div class="anthem-container-box">
