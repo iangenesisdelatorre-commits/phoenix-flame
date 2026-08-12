@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Phoenix Life</title>
     <style>
-        /* Reset and Theme Customization */
+        /* Reset and Theme Core Definitions */
         * {
             margin: 0;
             padding: 0;
@@ -16,312 +16,302 @@
             background-color: #CE1126; /* Vibrant red base background */
             color: #FFFFFF;
             height: 100vh;
-            display: flex;
-            flex-direction: column;
             overflow: hidden;
         }
 
-        /* Gateway Sign In Screen Overlay */
-        .gateway-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
+        /* PAGE 1: GATEWAY LOGIN PORTAL SCREEN */
+        .gateway-page {
             width: 100%;
             height: 100%;
-            background: #CE1126; /* Pure red gateway background */
             display: flex;
             justify-content: center;
             align-items: center;
-            z-index: 9999;
-            transition: opacity 0.5s ease, transform 0.5s ease;
+            background: linear-gradient(135deg, #CE1126 0%, #8B0000 100%);
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s ease;
         }
-        .gateway-overlay.unlocked {
+        .gateway-page.hidden {
             opacity: 0;
             pointer-events: none;
-            transform: scale(1.05);
+            transform: scale(0.95);
         }
         .login-card {
-            background: rgba(0, 0, 0, 0.85); /* Dark card body for high contrast */
-            border: 3px solid #D4AF37; /* Thick minimalist gold line */
-            border-radius: 12px;
-            padding: 40px;
+            background: rgba(0, 0, 0, 0.9);
+            border: 3px solid #D4AF37; /* Minimalist Gold Frame */
+            border-radius: 16px;
+            padding: 50px 40px;
             width: 90%;
-            max-width: 420px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            max-width: 440px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
             text-align: center;
         }
-        .login-card h2 {
-            color: #D4AF37; 
+        .phoenix-emblem-vector {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #D4AF37;
+            display: inline-block;
+            animation: pulse 2s infinite alternate;
+        }
+        .login-card h1 {
+            color: #D4AF37;
             text-transform: uppercase;
-            letter-spacing: 3px;
-            margin-bottom: 10px;
-            font-size: 1.8rem;
+            letter-spacing: 4px;
+            font-size: 2rem;
+            margin-bottom: 5px;
         }
         .login-subtitle {
             font-size: 0.9rem;
             color: #FFFFFF;
-            margin-bottom: 30px;
-            opacity: 0.9;
-            letter-spacing: 1px;
+            margin-bottom: 35px;
+            opacity: 0.7;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
         }
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             text-align: left;
         }
         .form-group label {
             display: block;
             margin-bottom: 8px;
-            color: #D4AF37; 
-            font-size: 0.85rem;
+            color: #D4AF37;
+            font-size: 0.8rem;
             text-transform: uppercase;
             letter-spacing: 1px;
+            font-weight: bold;
         }
         .form-group input {
             width: 100%;
-            padding: 12px 15px;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid #D4AF37;
-            border-radius: 6px;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(212, 175, 55, 0.4);
+            border-radius: 8px;
             color: #FFF;
             font-size: 1rem;
             outline: none;
-            transition: border-color 0.3s;
+            transition: all 0.3s ease;
         }
         .form-group input:focus {
-            border-color: #FFFFFF;
-            box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+            border-color: #D4AF37;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
         }
         .error-message {
             color: #FF4D4D;
             font-size: 0.85rem;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
             display: none;
             font-weight: bold;
+            background: rgba(255, 77, 77, 0.1);
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #FF4D4D;
         }
 
-        /* Navigation Header */
+        /* PAGE 2: SECURED MAIN OPERATIONS WEB PAGE LAYOUT */
+        .dashboard-page {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s ease;
+        }
+        .dashboard-page.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* App Bar Header Elements */
         header {
             width: 100%;
             padding: 15px 30px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 3px solid #D4AF37; 
-            background: #B00F1E; 
+            border-bottom: 3px solid #D4AF37;
+            background: #B00F1E;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
-        .brand-area {
+        .brand-layout {
             display: flex;
             align-items: center;
             gap: 15px;
         }
-        .mini-logo-box {
-            width: 35px;
-            height: 35px;
-            border: 2px solid #D4AF37; 
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 0.65rem;
+        .app-title-text {
+            font-size: 1.5rem;
             font-weight: bold;
             color: #D4AF37;
-            background: rgba(0,0,0,0.4);
-        }
-        .brand-name {
-            font-size: 1.3rem;
-            font-weight: bold;
-            color: #D4AF37; 
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
+        }
+        .operator-badge-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid #D4AF37;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #F4E1A3;
+            font-weight: bold;
         }
 
-        /* Red Styled Anthem Media Container */
-        .anthem-container-box {
-            width: 200px;
-            height: 40px;
-            background-color: #CE1126; /* Force solid red behind player */
-            border: 1px solid #D4AF37; /* Minimalist gold frame lines */
-            border-radius: 6px;
+        /* Safe Embedded Music Player Container Frame */
+        .anthem-player-pod {
+            width: 220px;
+            height: 45px;
+            background: #CE1126;
+            border: 2px solid #D4AF37;
+            border-radius: 8px;
             overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
-        .anthem-container-box iframe {
+        .anthem-player-pod iframe {
             width: 100%;
             height: 100%;
             border: none;
-            background-color: #CE1126;
         }
 
-        /* Main Workspace Grid Split */
-        .workspace-container {
+        /* Workdesk Grid Framework Control Matrix Panels */
+        .workspace-grid {
             flex: 1;
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 15px;
-            padding: 15px;
-            background: #CE1126; 
+            grid-template-columns: 1.1fr 1fr 0.9fr; /* Clean modern asymmetry balancing elements */
+            gap: 20px;
+            padding: 20px;
+            background: #CE1126; /* Seamless uniform red base landscape structure */
             overflow: hidden;
         }
-
-        /* Column Interface Box Panels */
-        .panel {
-            background: rgba(0, 0, 0, 0.85); 
-            border: 2px solid #D4AF37; 
-            border-radius: 8px;
+        .workspace-panel {
+            background: rgba(0, 0, 0, 0.9); /* Pure deep black panels for striking contrast */
+            border: 2px solid #D4AF37;
+            border-radius: 12px;
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
-        .panel-header {
-            background: rgba(212, 175, 55, 0.15);
+        .panel-caption-bar {
+            background: rgba(212, 175, 55, 0.12);
             border-bottom: 2px solid #D4AF37;
-            padding: 12px;
-            font-size: 0.95rem;
+            padding: 14px 18px;
+            font-size: 0.9rem;
             font-weight: bold;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
             color: #D4AF37;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        /* Left Side: Video Conferencing Room */
-        .video-wrapper {
+        /* Pane Elements Applications Frames Layout Controls */
+        .frame-body {
             flex: 1;
             background: #000000;
         }
-        .video-wrapper iframe {
+        .frame-body iframe {
             width: 100%;
             height: 100%;
             border: none;
         }
 
-        /* Middle Column: Event Chart Editor */
-        .chart-wrapper {
+        /* Central Scheduling Engine Table Modules Config */
+        .chart-container-scroll {
             flex: 1;
-            padding: 15px;
+            padding: 20px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 20px;
         }
-        .event-table {
+        .matrix-table {
             width: 100%;
             border-collapse: collapse;
-            background: rgba(255,255,255,0.05);
         }
-        .event-table th, .event-table td {
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            padding: 10px;
+        .matrix-table th, .matrix-table td {
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 12px;
             text-align: left;
         }
-        .event-table th {
-            background: rgba(0,0,0,0.5);
+        .matrix-table th {
+            background: rgba(212, 175, 55, 0.08);
             color: #D4AF37;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
-        .event-table input {
+        .matrix-table input {
             width: 100%;
             background: transparent;
             border: none;
             color: #FFF;
             font-size: 0.95rem;
             outline: none;
-            padding: 4px;
         }
-        .event-table input:focus {
+        .matrix-table input:focus {
             background: rgba(212, 175, 55, 0.15);
-            border-bottom: 1px solid #D4AF37;
+            border-bottom: 1.5px solid #D4AF37;
         }
-        .chart-actions {
+        .action-triggers-shelf {
             display: flex;
-            gap: 10px;
+            gap: 12px;
         }
-        .btn {
+        .btn-core {
             flex: 1;
-            padding: 12px;
-            background: #D4AF37; 
-            color: #CE1126; 
+            padding: 14px;
+            background: #D4AF37; /* Minimalist Gold Action Points */
+            color: #CE1126; /* Crimson character elements */
             border: none;
-            border-radius: 4px;
+            border-radius: 6px;
             font-weight: bold;
             text-transform: uppercase;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
             cursor: pointer;
             transition: all 0.2s ease;
         }
-        .btn:hover {
+        .btn-core:hover {
             background: #FFFFFF;
             color: #000000;
+            transform: translateY(-1px);
         }
-        .btn-secondary {
+        .btn-outline {
             background: transparent;
-            border: 1px solid #D4AF37;
+            border: 1.5px solid #D4AF37;
             color: #D4AF37;
         }
-        .btn-secondary:hover {
-            background: rgba(212, 175, 55, 0.2);
+        .btn-outline:hover {
+            background: rgba(212, 175, 55, 0.15);
             color: #FFFFFF;
         }
 
-        /* Right Side: Group Chat Application Window */
-        .chat-wrapper {
-            flex: 1;
-            background: #111111;
-        }
-        .chat-wrapper iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
+        /* Animations Elements Keyframes Utilities */
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            100% { transform: scale(1.05); opacity: 1; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Gateway Sign In Interface -->
-    <div class="gateway-overlay" id="gatewayScreen">
+    <!-- STAGE 1: WEB GATEWAY AUTHENTICATION PAGE LAYOUT (LOADS FIRST) -->
+    <div class="gateway-page" id="authPortalScreen">
         <div class="login-card">
-            <h2>Phoenix Gateway</h2>
-            <div class="login-subtitle">Authorization Required</div>
+            <div class="phoenix-emblem-vector">🔥</div>
+            <h1>Phoenix Life</h1>
+            <div class="login-subtitle">Secured Entry Console</div>
             
-            <div class="error-message" id="loginError">Access Denied: Invalid Credentials</div>
+            <div class="error-message" id="accessDenialAlert">System Alert: Terminal Passcode Rejected</div>
             
-            <form onsubmit="verifyGatewayAccess(event)">
+            <form onsubmit="executePortalVerification(event)">
                 <div class="form-group">
-                    <label for="gatewayName">Operator Name</label>
-                    <input type="text" id="gatewayName" required placeholder="Enter username...">
+                    <label for="usernameField">Operator Username</label>
+                    <input type="text" id="usernameField" required autocomplete="off" placeholder="Enter registration identifier...">
                 </div>
                 <div class="form-group">
-                    <label for="gatewayPass">Passcode</label>
-                    <input type="password" id="gatewayPass" required placeholder="••••••••">
-                </div>
-                <button type="submit" class="btn">Authenticate</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Main Secured Hub Layout -->
-    <header>
-        <div class="brand-area">
-            <div class="mini-logo-box">PHX</div>
-            <div class="brand-name">Phoenix Life</div>
-        </div>
-        <!-- Safe color-locked anthem frame wrapper -->
-        <div class="anthem-container-box">
-            <iframe id="sunoPlayer" src="https://suno.com" allow="encrypted-media; autoplay"></iframe>
-        </div>
-    </header>
-
-    <div class="workspace-container">
-        
-        <!-- Left Side Pane: Video Conferencing Grid -->
-        <div class="panel">
-            <div class="panel-header">
-                <span>📹 Video Conference</span>
-                <span style="font-size: 0.75rem; color: #D4AF37;">Live Room</span>
-            </div>
-            <div class="video-wrapper">
+                    <label for="passcodeField">System Passcode</label>
